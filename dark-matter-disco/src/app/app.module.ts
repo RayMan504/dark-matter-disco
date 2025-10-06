@@ -7,7 +7,8 @@ import { DanceFloorComponent } from './dance-floor/dance-floor.component';
 import { DancerComponent } from './dancer/dancer.component';
 
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
+// HttpClientModule deprecated in Angular 17+. Replace with porvideHtpClient
+import { provideHttpClient } from '@angular/common/http';
 import { FriendsComponent } from './friends/friends.component';
 import { AudioListComponent } from './audio/audio-list/audio-list.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -16,22 +17,29 @@ import { StarsComponent } from './stars/stars.component';
 import { ChatComponent } from './toolbar/chat/chat.component';
 import { AudioControlsComponent } from './audio/audio-controls/audio-controls.component';
 import { CommonModule } from '@angular/common';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 import { SettingsComponent } from './toolbar/settings/settings.component';
-import { ColorPickerModule } from 'ngx-color-picker';
+import { ColorPickerDirective } from 'ngx-color-picker';
 
 
 //firebase
 
 import { environment } from '../environments/environment';
-import { AngularFireModule } from "@angular/fire";
-import { AngularFireAuthModule } from "@angular/fire/auth";
+import { provideFirebaseApp, initializeApp } from "@angular/fire/app";
+// TODO: import from angular/fire/firestore
+import { provideAuth, getAuth } from "@angular/fire/auth";
 import { LoginComponent } from './admin/login/login.component';
+import { bootstrapApplication } from '@angular/platform-browser';
 
+// bootstrap standalone components
+bootstrapApplication(AppComponent);
 
 @NgModule({
   declarations: [
+    
+  ],
+  // standalone components, directives, and pipes are imported
+  imports: [
     AppComponent,
     AudioComponent,
     DanceFloorComponent,
@@ -44,21 +52,16 @@ import { LoginComponent } from './admin/login/login.component';
     AudioControlsComponent,
     SettingsComponent,
     LoginComponent,
-  ],
-  imports: [
     BrowserModule,
     FormsModule,
-    HttpClientModule,
     NgbModule,
-    BrowserAnimationsModule,
-    AngularFireModule.initializeApp(environment.firebase),
-    AngularFireAuthModule,
-    ColorPickerModule,
+    ColorPickerDirective,
     CommonModule,
-    BrowserAnimationsModule, // required animations module
     ToastrModule.forRoot(), // ToastrModule added
   ],
-  providers: [],
-  bootstrap: [AppComponent]
+  providers: [
+    provideHttpClient(),
+    provideFirebaseApp(() => initializeApp(environment.firebase))
+  ],
 })
 export class AppModule { }
