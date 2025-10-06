@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "node server/server.js",
+    "start": "node --env-file=.env server/server.js",
     "build": "git pull origin master && npm install && ng build && pm2 restart 2 'main server'",
     "build-dev": "ng build --watch=true",
     "test": "ng test",

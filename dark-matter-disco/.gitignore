@@ -7,10 +7,12 @@
 # Only exists if Bazel was run
 /bazel-out
 
+
+.env
 #firebaseConfig
 firebaseConfig.js
 
-package-lock.json
+.package-lock.json
 
 # dependencies
 /node_modules
