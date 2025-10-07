@@ -1,8 +1,8 @@
 //require models
-const { User, Friends, Achievements, userAchievements } = require('./index.js');
+import { User, Friends, Achievements, userAchievements } from './index.js';
 
 // Looks for username, if none are found creates a new entry to save information in database
-const storeOrFindUser = (username) => {
+const storeOrFindUser = (username: string) => {
   return User.findOrCreate({ 
     where: { username }, 
     defaults: {
@@ -16,7 +16,7 @@ const storeOrFindUser = (username) => {
 
 
 //get user by name. takes username
-const getUserByUsername = (username) => {
+const getUserByUsername = (username: string) => {
   //return sequelize model query that returns found user
     return User.findAll({ where: { username } }).then((foundUser) => {
       return foundUser;
@@ -25,7 +25,7 @@ const getUserByUsername = (username) => {
 
 
 //get pending friend requests
-const getPendingRequests = (username) => {
+const getPendingRequests = (username: string) => {
   //find pending requests where friendId matches userId
   return Friends.findAll({ where: { friendName: username, status: 0 }})
     .then(pendingRequests => pendingRequests.map(request => request.username));
@@ -36,7 +36,7 @@ const getAllUsers = () =>{
   return User.findAll({}).then(users => users);
 }
 
-const storeFriendRequest = (username, friendName) => {
+const storeFriendRequest = (username: string, friendName: string) => {
   //store all friend requests in database
   return Friends.findOrCreate({ 
     where: { username, friendName },
@@ -51,12 +51,12 @@ const storeFriendRequest = (username, friendName) => {
 }
 
 // Updates friend status after friend accepts friend request
-const updateStatus = (friendName, username) => {
+const updateStatus = (friendName: string, username: string) => {
   Friends.update({status: 1}, { where: {  friendName, username }  })
 }
 
 // Adds new friend to database for current user
-const acceptFriendRequest = (username, friendName) => {
+const acceptFriendRequest = (username: string, friendName: string) => {
   //update status on accepted friend request
   Friends.create({ username, friendName, status: 1});
   Friends.update({status: 1}, { where: { username: friendName, friendName: username}  });
@@ -64,12 +64,12 @@ const acceptFriendRequest = (username, friendName) => {
 }
 
 //helper for finding friends in database
-const getFriends = (username) => {
+const getFriends = (username: string) => {
   return Friends.findAll({where : { friendName: username, status: 1}}).then(friends => friends.map(friend => friend));
 }
 
 // updates stars for user
-const updateStars = (username) => {
+const updateStars = (username: string) => {
   return User.findAll({ where: { username } }).then((user) => {
     const currentStars = user[0].starsTotal;
     return User.update({ starsTotal: currentStars + 1 }, { where: { username: user[0].username }})
@@ -82,12 +82,12 @@ const getAchievement = () => {
 }
 
 // update Achievement in join table
-const updateAchievement = (username, achievementID) => {
+const updateAchievement = (username: string, achievementID: number) => {
   return userAchievements.findOrCreate({ where: { UserUsername: username, AchievementId: achievementID, status: 1 } });
 }
 
 // get unlocked achievements using join table userAchievements
-const unlockedAchievements = (username) => {
+const unlockedAchievements = (username: string) => {
   return User.findAll({
     where: {
       username: username
@@ -103,15 +103,27 @@ const unlockedAchievements = (username) => {
 
 
 // exporting helper functions
-module.exports.updateAchievement = updateAchievement;
-module.exports.unlockedAchievements = unlockedAchievements;
-module.exports.getAchievement = getAchievement;
-module.exports.updateStars = updateStars;
-module.exports.storeFriendRequest = storeFriendRequest;
-module.exports.acceptFriendRequest = acceptFriendRequest;
-module.exports.storeOrFindUser = storeOrFindUser;
-module.exports.getUserByUsername = getUserByUsername;
-module.exports.getPendingRequests = getPendingRequests;
-module.exports.updateStatus = updateStatus;
-module.exports.getAllUsers = getAllUsers;
-module.exports.getFriends = getFriends;
+const _updateAchievement = updateAchievement;
+export { _updateAchievement as updateAchievement };
+const _unlockedAchievements = unlockedAchievements;
+export { _unlockedAchievements as unlockedAchievements };
+const _getAchievement = getAchievement;
+export { _getAchievement as getAchievement };
+const _updateStars = updateStars;
+export { _updateStars as updateStars };
+const _storeFriendRequest = storeFriendRequest;
+export { _storeFriendRequest as storeFriendRequest };
+const _acceptFriendRequest = acceptFriendRequest;
+export { _acceptFriendRequest as acceptFriendRequest };
+const _storeOrFindUser = storeOrFindUser;
+export { _storeOrFindUser as storeOrFindUser };
+const _getUserByUsername = getUserByUsername;
+export { _getUserByUsername as getUserByUsername };
+const _getPendingRequests = getPendingRequests;
+export { _getPendingRequests as getPendingRequests };
+const _updateStatus = updateStatus;
+export { _updateStatus as updateStatus };
+const _getAllUsers = getAllUsers;
+export { _getAllUsers as getAllUsers };
+const _getFriends = getFriends;
+export { _getFriends as getFriends };

@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 //  const youtube_api_key = process.env.YOUTUBE_API_KEY || require('../../config').youtube_api_key;
 
 // TODO: Determine whether to setup new youtube api key or coneect via spotify 
@@ -18,6 +18,6 @@ const youTubeSearch = (query) => {
     }).catch(err => console.error(err));
 }
 
-module.exports = {
+export {
     youTubeSearch,
 }

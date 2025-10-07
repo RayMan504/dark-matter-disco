@@ -1,6 +1,6 @@
-const express = require('express');
-const router = express.Router();
-const { storeOrFindUser, getUserByUsername, getAllUsers } = require('../../database-postgres/helpers.js');
+import { Router } from 'express';
+const router = Router();
+import { storeOrFindUser, getUserByUsername, getAllUsers } from '../../database-postgres/helpers.js';
 
 
 //get online users on user login  
@@ -36,4 +36,4 @@ router.post('/login', (req, res) => {
 
 
 
-module.exports = router;
+export default router;

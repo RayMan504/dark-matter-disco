@@ -1,24 +1,22 @@
-const express = require('express');
+import express     from 'express';
 const app = express();
-const path = require('path');
-const { youTubeSearch } = require('./helpers/youtube-helpers.js');
-const { updateStars, getAchievement, updateAchievement, unlockedAchievements } = require('../database-postgres/helpers.js');
-const http = require('http').createServer(app);
-const users = require('./routes/users.js');
-const friends = require('./routes/friends.js');
-const bodyParser = require('body-parser');
-const io = require('socket.io')(http);
-require('./websocket')(io);
+import { join } from 'path';
+import { youTubeSearch } from './helpers/youtube-helpers';
+import { updateStars, getAchievement, updateAchievement, unlockedAchievements } from '../database-postgres/helpers.js';
+import users from './routes/users';
+import friends from './routes/friends';
+
+// TODO: import web socket connection from websocket.ts
 
 const redirectApp = express();
-const port = process.env.PORT || 8080;
+const port = 8080;
 
 //redirects http traffic to https
 redirectApp.listen(8081, () => {
   console.log('redirect server on 8081');
 })
 
-redirectApp.use((req, res, next) => {
+redirectApp.use((req, res) => {
  console.log('redirecting to https ...')   
  res.redirect('https://disco.darknrgy.com');
 });
@@ -29,7 +27,7 @@ app.use((req, res, next) => {
     next();
 })
 
-app.use(bodyParser.json());
+app.use(express.json());
 
 // Routes
 app.use('/user', users);
@@ -38,27 +36,27 @@ app.use('/friend', friends);
 
 
 //serve static assets
-app.use(express.static(path.join(__dirname, '../dist/dark-matter-disco')))
+app.use(express.static(join(__dirname, '../dist/dark-matter-disco')))
 
 
 // Can we move below to routes?
 
 // endpoint to search YouTube using API, uses helper function to make call to YouTube and return results
-app.get('/search/youtube', (req, res, next) => {
+app.get('/search/youtube', (req, res) => {
     youTubeSearch(req.query.query).then((response) => {
         res.send(response);
     })
 })
 
 // endpoint for /user/stars, put request to update users starCount, uses helper function to query and update db.
-app.put('/user/stars', (req, res, next) => {
+app.put('/user/stars', (req, res) => {
     updateStars(req.body.username).then((response) => {
         res.sendStatus(201);
     })
 })
 
 // endpoint for /achievement, gets all the achievements from database using helper function.
-app.get('/achievement', (req, res, next) => {
+app.get('/achievement', (req, res) => {
     getAchievement().then((response) => {
         res.send(response);
         // res.sendStatus(200);
@@ -66,23 +64,23 @@ app.get('/achievement', (req, res, next) => {
 })
 
 // endpoint for /achievment, updates the userAchievements join table when user gets new achievement
-app.post('/achievement', (req, res, next) => {
+app.post('/achievement', (req, res) => {
     const username = req.body.username;
     const achievementID = req.body.achievementID;
     updateAchievement(username, achievementID);
 })
 
 // endpoint for /userAchievements, allows us to search the database for unlocked achievements by current user, calls helper function to query db
-app.get('/userAchievements', (req, res, next) => {
+app.get('/userAchievements', (req, res) => {
     const username = req.query.username;
-    unlockedAchievements(username).then((achievement) => {
-        let result = achievement[0].Achievements.map((achieve) => achieve.badgeURL);
+    unlockedAchievements(username as string).then((achievement) => {
+        let result = achievement[0].achievements.map((achieve) => achieve.badgeUrl);
         res.send(result);
     })
 })
 
 
-http.listen(port, '0.0.0.0' , () => {
+app.listen(port, '0.0.0.0' , () => {
     console.log(`listening on ${port}`)
 });
 

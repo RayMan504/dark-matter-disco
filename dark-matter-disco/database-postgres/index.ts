@@ -1,5 +1,5 @@
-const Sequelize = require('sequelize');
-
+import { Sequelize, STRING, INTEGER } from 'sequelize';
+import { Achievements, Friends, User, UserAchievements } from './model-types';
 // Option 1: Passing parameters separately
 // const sequelize = new Sequelize(process.env.DBNAME || 'postgres', process.env.USERNAME || 'root', process.env.PASSWORD || 'root', {
 //   host: process.env.HOSTNAME || 'localhost',
@@ -16,9 +16,9 @@ const sequelize = new Sequelize(name, username, password, {
   dialect: 'postgres',
 });
 
-// sequelize.sync({
-//   force: true, // Drops info in database for testing
-// });
+sequelize.sync({
+  force: true, // Drops info in database for testing
+});
 
 
 
@@ -34,60 +34,60 @@ sequelize
   });
 
 //define User model
-const User = sequelize.define('Users', {
+const user = sequelize.define<User>('Users', {
   username: {
-    type: Sequelize.STRING,
+    type: STRING,
     primaryKey: true,
     unique: true,
   },
-  starsTotal: Sequelize.INTEGER,
+  starsTotal: INTEGER,
 });
 
 
 //define Friends model
-const Friends = sequelize.define('Friends', {
-  username: Sequelize.STRING,
-  friendName: Sequelize.STRING,
-  status: Sequelize.INTEGER
+const friends = sequelize.define<Friends>('Friends', {
+  username: STRING,
+  friendName: STRING,
+  status: INTEGER
 });
 
 
 // define Achievments model
-const Achievements = sequelize.define('Achievements', {
+const achievements = sequelize.define<Achievements>('Achievements', {
   id: {
-    type: Sequelize.INTEGER,
+    type: INTEGER,
     autoIncrement: true,
     primaryKey: true,
   },
-  name: Sequelize.STRING,
-  badgeURL: Sequelize.STRING,
-  starsThreshold: Sequelize.INTEGER,
+  name: STRING,
+  badgeUrl: STRING,
+  starsThreshold: INTEGER,
 });
 
 
 // define userAchievments model
-const userAchievements = sequelize.define('userAchievements', {
-  status: Sequelize.INTEGER
+const userAchievements = sequelize.define<UserAchievements>('userAchievements', {
+  status: INTEGER
 });
-User.belongsToMany(Achievements, { through: userAchievements });
-Achievements.belongsToMany(User, { through: userAchievements });
+User.belongsToMany(achievements, { through: userAchievements });
+achievements.belongsToMany(User, { through: userAchievements });
 
 // // TEMPLATE QUERY TO ADD NEW ACHIEVEMENTS
-Achievements.findOrCreate({
+achievements.findOrCreate({
   where: {
     name: 'u got moves',
     badgeURL: '../assets/livestodance.png',
     starsThreshold: 20,
   }
 });
-Achievements.findOrCreate({
+achievements.findOrCreate({
   where: {
     name: 'Dance Master',
     badgeURL: '../assets/discoball.png',
     starsThreshold: 100,
   }
 });
-Achievements.findOrCreate({
+achievements.findOrCreate({
   where: {
     name: 'Super Star',
     badgeURL: '../assets/superstar.png',
@@ -111,7 +111,11 @@ sequelize.sync({
   force: false, // Drops info in database for testing
 });
 
-module.exports.User = User;
-module.exports.Friends = Friends;
-module.exports.Achievements = Achievements;
-module.exports.userAchievements = userAchievements;
+const _User = user;
+export { _User as User };
+const _Friends = friends;
+export { _Friends as Friends };
+const _Achievements = achievements;
+export { _Achievements as Achievements };
+const _userAchievements = userAchievements;
+export { _userAchievements as userAchievements };

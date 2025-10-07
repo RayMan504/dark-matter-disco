@@ -1,6 +1,6 @@
-const express = require('express');
-const router = express.Router();
-const { storeFriendRequest, updateStatus, getPendingRequests, getFriends, acceptFriendRequest } = require('../../database-postgres/helpers.js');
+import { Router } from 'express';
+const router = Router();
+import { storeFriendRequest, updateStatus, getPendingRequests, getFriends, acceptFriendRequest } from '../../database-postgres/helpers.js';
 
 //setup requests for friend invitations
 router
@@ -44,4 +44,4 @@ router
   })
 
 
-module.exports = router;
+export default router;

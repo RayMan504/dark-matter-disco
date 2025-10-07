@@ -1,10 +1,10 @@
 // const io = require('socket.io')(http);
+import { WebSocketServer } from "ws";
 
-
-module.exports = function initializeSocket(io){
+const triggerWebSocketConnection = function initializeSocket(port: number){
     //hash for usernames to socket ids
     const socketIds = {};
-    
+    const wss = new WebSocketServer({ port });
     
     /**
      * parties
@@ -15,7 +15,7 @@ module.exports = function initializeSocket(io){
     const parties = {};
     
     
-    io.on('connection', (socket) => {
+    wss.on('connection', (socket) => {
         console.log('new websock connection');
     
         // connect usernames and socket ids
@@ -23,7 +23,7 @@ module.exports = function initializeSocket(io){
         socket.on('user', (username) => {
             socketIds[username] = socket.id;
             // send everyone who's online on new connection
-            io.emit('who online', Object.keys(socketIds))
+            wss.emit('who online', Object.keys(socketIds))
         })
     
         //change username
@@ -83,20 +83,20 @@ module.exports = function initializeSocket(io){
         // handle song change
         socket.on('changeSong', (videoID) => {
             console.log(videoID, 'Server');
-            io.emit('changeSong', videoID)
+            wss.emit('changeSong', videoID)
         })
     
     
         // handle song play
         socket.on('playSong', () => {
             // console.log('play song button emitted')
-            io.emit('playSong')
+            wss.emit('playSong')
         })
     
         //handle song pause
         socket.on('pauseSong', () => {
             // console.log('pause song button emitted')
-            io.emit('pauseSong')
+            wss.emit('pauseSong')
         })
     
         // handle chat
