@@ -1,12 +1,16 @@
 import express from 'express';
 const app = express();
-import { join } from 'path';
-import { youTubeSearch } from './helpers/youtube-helpers';
+import { youTubeSearch } from './helpers/youtube-helpers.js';
 import { updateStars, getAchievement, updateAchievement, unlockedAchievements } from '../database-postgres/helpers.js';
-import users from './routes/users';
-import friends from './routes/friends';
+import users from './routes/users.js';
+import friends from './routes/friends.js';
 import { createServer } from "http";
 import { Server, Socket } from "socket.io";
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 // TODO: import web socket connection from websocket.ts
 

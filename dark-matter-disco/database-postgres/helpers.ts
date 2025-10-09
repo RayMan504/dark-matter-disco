@@ -1,9 +1,9 @@
 //require models
-import { User, Friends, Achievements, userAchievements } from './index.js';
+import { Users, Friends, Achievements, userAchievements } from './index.js';
 
 // Looks for username, if none are found creates a new entry to save information in database
 const storeOrFindUser = (username: string) => {
-  return User.findOrCreate({ 
+  return Users.findOrCreate({ 
     where: { username }, 
     defaults: {
       username,
@@ -18,7 +18,7 @@ const storeOrFindUser = (username: string) => {
 //get user by name. takes username
 const getUserByUsername = (username: string) => {
   //return sequelize model query that returns found user
-    return User.findAll({ where: { username } }).then((foundUser) => {
+    return Users.findAll({ where: { username } }).then((foundUser) => {
       return foundUser;
     });
 }
@@ -33,7 +33,7 @@ const getPendingRequests = (username: string) => {
 
 //get all users
 const getAllUsers = () =>{
-  return User.findAll({}).then(users => users);
+  return Users.findAll({}).then(users => users);
 }
 
 const storeFriendRequest = (username: string, friendName: string) => {
@@ -70,25 +70,25 @@ const getFriends = (username: string) => {
 
 // updates stars for user
 const updateStars = (username: string) => {
-  return User.findAll({ where: { username } }).then((user) => {
+  return Users.findAll({ where: { username } }).then((user) => {
     const currentStars = user[0].starsTotal;
-    return User.update({ starsTotal: currentStars + 1 }, { where: { username: user[0].username }})
+    return Users.update({ starsTotal: currentStars + 1 }, { where: { username: user[0].username }})
   })
 }
 
-// gets Achievement for user
+// gets Achievement for Users
 const getAchievement = () => {
   return Achievements.findAll({}).then(achieve => achieve);
 }
 
 // update Achievement in join table
 const updateAchievement = (username: string, achievementID: number) => {
-  return userAchievements.findOrCreate({ where: { UserUsername: username, AchievementId: achievementID, status: 1 } });
+  return userAchievements.findOrCreate({ where: { userUsername: username, AchievementId: achievementID, status: 1 } });
 }
 
 // get unlocked achievements using join table userAchievements
 const unlockedAchievements = (username: string) => {
-  return User.findAll({
+  return Users.findAll({
     where: {
       username: username
     },

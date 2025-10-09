@@ -1,5 +1,5 @@
 import { Model } from 'sequelize';
 
-export class UserAchievements extends Model {
+export class UserAchievement extends Model {
     declare status: number;
 };

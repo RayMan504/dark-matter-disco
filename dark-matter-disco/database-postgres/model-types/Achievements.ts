@@ -1,6 +1,6 @@
 import { Model } from 'sequelize';
 
-export class Achievements extends Model {
+export class Achievement extends Model {
     declare id: number;
     declare name: string;
     declare badgeUrl: string;

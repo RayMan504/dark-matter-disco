@@ -1,6 +1,6 @@
-import { Achievements } from './Achievements';
-import { Friends } from './Friends';
-import { User } from './User';
-import { UserAchievements } from './UserAchievements';
+import { Achievement } from './Achievements.js';
+import { Friend } from './Friends.js';
+import { User } from './User.js';
+import { UserAchievement } from './UserAchievements.js';
 
-export { User, Friends, Achievements, UserAchievements };
+export { User, Friend, Achievement, UserAchievement };
