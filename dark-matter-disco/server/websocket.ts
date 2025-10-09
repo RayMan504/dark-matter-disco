@@ -1,10 +1,19 @@
 // const io = require('socket.io')(http);
-import { WebSocketServer } from "ws";
+import { User } from "database-postgres/model-types";
+import { PartiesHash, Party, SocketIdsHash } from "database-postgres/websocket-interfaces/Socket";
+import { createServer } from "http";
+import { Server } from "socket.io";
 
-const triggerWebSocketConnection = function initializeSocket(port: number){
+const triggerWebSocketConnection = function initializeSocket(){
     //hash for usernames to socket ids
-    const socketIds = {};
-    const wss = new WebSocketServer({ port });
+    const socketIds: SocketIdsHash<string> = {};
+    const httpServer = createServer();
+    const io = new Server(httpServer, {
+        cors: {
+            origin: "*", // Allow all origins for development, specify specific origins in production
+            methods: ["GET", "POST"]
+        }
+    });
     
     /**
      * parties
@@ -12,22 +21,22 @@ const triggerWebSocketConnection = function initializeSocket(port: number){
      * for users who have joined respective part
      * partyName property is set by the first person to send the invite
      *  */ 
-    const parties = {};
+    const parties: PartiesHash<Party> = {};
     
     
-    wss.on('connection', (socket) => {
+    io.on('connection', (socket) => {
         console.log('new websock connection');
     
         // connect usernames and socket ids
         socket.emit('user', 'who you is?')
-        socket.on('user', (username) => {
+        socket.on('user', (username: string) => {
             socketIds[username] = socket.id;
             // send everyone who's online on new connection
-            wss.emit('who online', Object.keys(socketIds))
+            io.emit('who online', Object.keys(socketIds))
         })
     
         //change username
-        socket.on('change user', (oldName, newName) => {
+        socket.on('change user', (oldName: string, newName: string) => {
             delete socketIds[oldName];
             socketIds[newName] = socket.id;
         });
@@ -83,20 +92,20 @@ const triggerWebSocketConnection = function initializeSocket(port: number){
         // handle song change
         socket.on('changeSong', (videoID) => {
             console.log(videoID, 'Server');
-            wss.emit('changeSong', videoID)
+            io.emit('changeSong', videoID)
         })
     
     
         // handle song play
         socket.on('playSong', () => {
             // console.log('play song button emitted')
-            wss.emit('playSong')
+            io.emit('playSong')
         })
     
         //handle song pause
         socket.on('pauseSong', () => {
             // console.log('pause song button emitted')
-            wss.emit('pauseSong')
+            io.emit('pauseSong')
         })
     
         // handle chat

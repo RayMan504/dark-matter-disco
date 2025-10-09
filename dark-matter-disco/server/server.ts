@@ -1,10 +1,12 @@
-import express     from 'express';
+import express from 'express';
 const app = express();
 import { join } from 'path';
 import { youTubeSearch } from './helpers/youtube-helpers';
 import { updateStars, getAchievement, updateAchievement, unlockedAchievements } from '../database-postgres/helpers.js';
 import users from './routes/users';
 import friends from './routes/friends';
+import { createServer } from "http";
+import { Server, Socket } from "socket.io";
 
 // TODO: import web socket connection from websocket.ts
 
@@ -42,11 +44,11 @@ app.use(express.static(join(__dirname, '../dist/dark-matter-disco')))
 // Can we move below to routes?
 
 // endpoint to search YouTube using API, uses helper function to make call to YouTube and return results
-app.get('/search/youtube', (req, res) => {
-    youTubeSearch(req.query.query).then((response) => {
-        res.send(response);
-    })
-})
+// app.get('/search/youtube', (req, res) => {
+//     youTubeSearch(req.query.query).then((response) => {
+//         res.send(response);
+//     })
+// })
 
 // endpoint for /user/stars, put request to update users starCount, uses helper function to query and update db.
 app.put('/user/stars', (req, res) => {
