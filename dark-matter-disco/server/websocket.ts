@@ -1,6 +1,6 @@
 // const io = require('socket.io')(http);
 import { User } from "database-postgres/model-types";
-import { PartiesHash, Party, SocketIdsHash } from "database-postgres/websocket-interfaces/Socket";
+import { PartiesHash, Party, SocketIdsHash } from "database-postgres/websocket-interfaces/Socket.js";
 import { createServer } from "http";
 import { Server } from "socket.io";
 
