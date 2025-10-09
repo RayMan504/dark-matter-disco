@@ -24,6 +24,6 @@
   },
   "include": ["./server/**/*.ts", "./database-postgres/**/*.ts"],
   "angularCompilerOptions": {
-    "strictTemplates": true
+    "strictTemplates": true,
   }
 }
